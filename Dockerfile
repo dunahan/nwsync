@@ -23,8 +23,10 @@ RUN apk add --no-cache \
 RUN bash -c "mkdir -pv /nwsync/{manifests,data}"
 RUN bash -c "mkdir -pv /resources/{modules,hak,tlk}"
 
-# Clonse the nwsync repo.
-RUN git clone https://github.com/Beamdog/nwsync.git /nwsync-bin --depth 1
+# Clone the nwsync repo.
+RUN git clone https://github.com/niv/neverwinter.nim.git/nwn_nwsync_print.nim /nwsync-bin --depth 1
+RUN git clone https://github.com/niv/neverwinter.nim.git/nwn_nwsync_prune.nim /nwsync-bin --depth 1
+RUN git clone https://github.com/niv/neverwinter.nim.git/nwn_nwsync_write.nim /nwsync-bin --depth 1
 
 # Build the nwsync application.  neverwinter.nim is the major
 # dependency of this install.  Expect the entire build to take 
@@ -34,9 +36,9 @@ WORKDIR /nwsync-bin
 RUN nimble build -d:release -y
 
 # The following executables now exist in /nwsync-bin/bin
-# > nwsync_print
-# > nwsync_prune
-# > nwsync_write
+# > nwn_nwsync_print
+# > nwn_nwsync_prune
+# > nwn_nwsync_write
 
 # To make it easy to get to the executables, modify the
 # PATH environmental variable to add the executables' folder.
@@ -51,18 +53,18 @@ CMD [ "--help" ]
 #   > NWSync Folder is /var/www/nwsync
 #   > Image is <user>/<image>:latest
 #
-# To run nwsync_write against all the haks/tlk in the module:
+# To run nwn_nwsync_write against all the haks/tlk in the module:
 #   docker run --rm -it -v /var/www/nwsync/:/nwsync -v /home/nwn/server/:/resources
 #           <user>/<image>:latest /nwsync /resources/modules/<module_name>.mod
 #
-# To run nwsync_write against a directory of individual resource files:
+# To run nwn_nwsync_write against a directory of individual resource files:
 #   docker run --rm -it -v /var/www/nwsync/:/nwsync -v /<path>/:/resources
 #	    <user>/<image>:latest /nwsync /resources
 #
-# To run nwsync_write against a specific resource file:
+# To run nwn_nwsync_write against a specific resource file:
 #   docker run --rm -it -v /var/www/nwsync/:/nwsync -v /<path>/:/resources
 #	    <user>/<image>:latest /nwsync /resources/<filename>.<ext>
 #
-# To run a different executable, such as nwsync_prune, add an entrypoint override:
-#   --entrypoint nwsync_prune
+# To run a different executable, such as nwn_nwsync_prune, add an entrypoint override:
+#   --entrypoint nwn_nwsync_prune
 #	along with the appropriate arguments
